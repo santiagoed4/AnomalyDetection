@@ -1,0 +1,58 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Vessel {
+  id    String @id @default(uuid())
+  name  String
+  items ProspectItem[]
+}
+
+model ProspectItem {
+  id             String    @id @default(uuid())
+  name           String
+  vesselId       String
+  vessel         Vessel    @relation(fields: [vesselId], references: [id])
+  line           String
+  primaryRegion  String
+  probability    Float?
+  revenue        Float?
+  thirdPartyCost Float?
+  vesselDaysRate Float?
+  notes          String?
+  phases         Phase[]
+  scenarioItems  ScenarioItemMap[]
+}
+
+model Phase {
+  id        String   @id @default(uuid())
+  type      String
+  label     String?
+  start     DateTime
+  end       DateTime
+  fromRegion String?
+  toRegion   String?
+  itemId    String
+  item      ProspectItem @relation(fields: [itemId], references: [id])
+}
+
+model Scenario {
+  id               String            @id @default(uuid())
+  name             String
+  createdAt        DateTime          @default(now())
+  baseScenarioId   String?
+  includedItemMaps ScenarioItemMap[]
+}
+
+model ScenarioItemMap {
+  id          String       @id @default(uuid())
+  scenarioId  String
+  scenario    Scenario     @relation(fields: [scenarioId], references: [id])
+  itemId      String
+  item        ProspectItem @relation(fields: [itemId], references: [id])
+}

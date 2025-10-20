@@ -1,29 +1,96 @@
-# Review of machine learning models with applications to asset integrity of offshore subsea equipment
+# Portfolio Vessel Planning & Scenario Tool
 
-Subsea equipment is part of a complex asset integration where safety, environmental and operational parameters require continuous monitoring.  Multiple subsea stations have been developed for oil and gas production with high safety standards. However, any misbehavior or deviation of parameters could represent a natural disaster. Therefore, detecting anomalies contribute extensible in the asset integrity of these complex projects. A possible scenario to improve the parameters supervision is proposed in this research with machine learning anomaly detection algorithms to minimize the incident likelihood. Training machine learning models to learn the normal state and identify the divergent pattern is valuable. Literature review of machine learning and applications in subsea is classified where convolutional neural networks and in general artificial neural networks dominated in the implementations. Wellhead case study included the analysis of flow prediction with better performance for extreme gradient boosting (R2: 0.97 and RMSE: 1188). In the case of anomaly detection, simultaneous algorithms will improve the detection of misbehavior. The methods detected between 9 and 13 anomalies over 182 points. Results indicated that just one method could miss the detection of a critical event. The research outcome offers an overview of machine learning models that could improve the integrity of complex systems. 
+This repository contains a full-stack planning platform for managing a fleet of offshore vessels, planning work across global regions, and running scenario analysis. The project consists of a Vite + React frontend and an Express + Prisma backend backed by SQLite with an in-memory fallback.
 
-### Assistance and design tools
+## Features
 
-Google Colaboratory allows to develop the coding task of machine learning models. Consequently, the following packages will be used: Scikit-Learn for machine learning algorithms, Pandas for data extraction and preparation and, Matplotlib and Seaborn for data visualization as well as Bokeh for interactive visualization, and Keras and Tensorflow for deep learning algorithms. 
+- Zoomable multi-year timeline with drag-and-drop between vessels and confidence lanes.
+- CRUD management for prospects, including phased work/mobilization segments and financial inputs.
+- Scenario manager with include/exclude toggles, quick actions, and side-by-side comparisons.
+- Reporting dashboard with probability-weighted metrics and CSV export.
+- Undo/redo, global filters, and customizable portfolio settings.
+- REST API with localStorage mirroring for offline-friendly usage.
 
-## Built With
+## Getting started
 
-* [GoogleColab](https://colab.research.google.com/notebooks/intro.ipynb#recent=true) 
+### Prerequisites
 
-## Authors
+- Node.js 18+
+- npm 9+
 
-* **Santiago Echeverri** - 
-* **Pieter van Gelder** Delft University of Technology (The Netherlands)
+### Install dependencies
 
-## License
+```bash
+npm install
+npm run prisma:generate --workspace backend
+```
 
-This project is developed in the research group Safety and Security Science Group from Delft University of Technology (The Netherlands)
+### Database
 
-## Acknowledgments
+The backend uses SQLite via Prisma by default. To apply schema changes and seed data:
 
-Inspiration:
-* Unsupervised Anomaly Detection: https://www.kaggle.com/victorambonati/unsupervised-anomaly-detection
-* Multivariate Time Series Forecasting with LSTMs in Keras: https://machinelearningmastery.com/multivariate-time-series-forecasting-lstms-keras/
-* How To Backtest Machine Learning Models for Time Series Forecasting:  https://machinelearningmastery.com/backtest-machine-learning-models-time-series-forecasting/
-* Data Visualization with Bokeh in Python, Part I: Getting Started: https://towardsdatascience.com/data-visualization-with-bokeh-in-python-part-one-getting-started-a11655a467d4
-* How to Develop Machine Learning Models for Multivariate Multi-Step Air Pollution Time Series Forecasting: https://machinelearningmastery.com/how-to-develop-machine-learning-models-for-multivariate-multi-step-air-pollution-time-series-forecasting/}
+```bash
+cd backend
+npx prisma migrate dev --name init
+npm run prisma:seed
+```
+
+If a database connection is not available the API falls back to an in-memory data store seeded with example data.
+
+### Development servers
+
+Run frontend and backend concurrently:
+
+```bash
+npm run dev
+```
+
+- Frontend: http://localhost:5173
+- Backend API: http://localhost:4000
+
+### Tests
+
+Unit tests (Vitest) cover date math, probability weighting, and yearly aggregations:
+
+```bash
+npm test
+```
+
+### Build
+
+```bash
+npm run build
+```
+
+### Project tour
+
+1. **Dashboard** – KPI cards and aggregated tables by year and vessel. Toggle expected values to see probability-weighted results.
+2. **Timeline** – Drag prospects across vessels/lanes, zoom and pan through multiple years, and edit items in the drawer. Mobilization phases display hatched styling with region tooltips.
+3. **Scenarios** – Duplicate, include/exclude prospects, run quick filters (include all Commercial Base, exclude all Alternatives), and compare scenarios side-by-side with delta metrics.
+4. **Settings** – Configure currency, default probabilities, and view vessel details.
+
+## Scripts
+
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start frontend & backend dev servers |
+| `npm run build` | Build frontend & backend |
+| `npm run preview --workspace frontend` | Preview frontend build |
+| `npm run test` | Run frontend unit tests |
+| `npm run prisma:migrate --workspace backend` | Apply Prisma migrations |
+| `npm run prisma:seed --workspace backend` | Seed the database |
+
+## Testing
+
+The following areas have dedicated unit coverage via Vitest:
+
+- Date range splitting across calendar years.
+- Aggregations of work vs mobilization days and financials per year.
+- Probability-weighted “expected value” calculations.
+- Portfolio rollups across vessels.
+
+## Notes
+
+- The frontend automatically persists state to `localStorage` so users can continue offline.
+- API requests proxy through Vite during development (`/api`).
+- When running without the backend, the frontend uses seed data and continues to function with local persistence.
