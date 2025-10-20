@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio Vessel Planner</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="title-group">
+      <h1>Portfolio Vessel Planner</h1>
+      <button id="toggle-theme" type="button">Toggle Theme</button>
+    </div>
+    <div class="scenario-controls">
+      <label>
+        Scenario
+        <select id="scenario-select"></select>
+      </label>
+      <button id="duplicate-scenario" type="button">Duplicate</button>
+      <button id="compare-scenarios" type="button">Compare</button>
+      <button id="add-prospect" type="button">+ Add Prospect</button>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <section class="timeline-section">
+      <div class="timeline-toolbar">
+        <label>
+          Zoom
+          <input id="zoom-range" type="range" min="0.5" max="4" step="0.1" value="1" />
+        </label>
+        <label>
+          View start
+          <input id="view-start" type="date" />
+        </label>
+        <div id="legend" class="legend"></div>
+      </div>
+      <div id="timeline-container" class="timeline-container"></div>
+    </section>
+    <aside class="sidebar">
+      <section>
+        <h2>Details</h2>
+        <div id="details-panel" class="details-panel empty">Select a prospect to view details.</div>
+      </section>
+      <section>
+        <h2>Reports</h2>
+        <div class="reports-toolbar">
+          <label>
+            Expected Values
+            <input id="expected-toggle" type="checkbox" />
+          </label>
+          <label>
+            Year
+            <select id="year-filter"></select>
+          </label>
+        </div>
+        <div id="reports-container" class="reports-container"></div>
+      </section>
+    </aside>
+  </main>
+
+  <dialog id="prospect-dialog">
+    <form id="prospect-form">
+      <h2 id="prospect-form-title">Add Prospect</h2>
+      <input type="hidden" name="id" />
+      <label>Name <input name="name" required /></label>
+      <label>Vessel <select name="vessel" required></select></label>
+      <label>Line
+        <select name="line" required>
+          <option value="Secured">Secured</option>
+          <option value="CommercialBase">Commercial Base</option>
+          <option value="Alternative">Alternative</option>
+        </select>
+      </label>
+      <label>Primary Region
+        <select name="region" required></select>
+      </label>
+      <label>Probability <input name="probability" type="number" min="0" max="1" step="0.05" /></label>
+      <fieldset class="phases-fieldset">
+        <legend>Phases</legend>
+        <div id="phases-list"></div>
+        <button id="add-phase" type="button">+ Add Phase</button>
+      </fieldset>
+      <fieldset class="financials-fieldset">
+        <legend>Financials</legend>
+        <label>Revenue (USD) <input name="revenue" type="number" min="0" step="1000" /></label>
+        <label>Third-party Cost (USD) <input name="thirdPartyCost" type="number" min="0" step="1000" /></label>
+        <label>Vessel Day Rate (USD) <input name="vesselDaysRate" type="number" min="0" step="1000" /></label>
+      </fieldset>
+      <label>Notes <textarea name="notes" rows="3"></textarea></label>
+      <div class="dialog-actions">
+        <button type="submit">Save</button>
+        <button id="delete-prospect" type="button" class="danger">Delete</button>
+        <button type="button" class="secondary" value="cancel">Cancel</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="scenario-dialog">
+    <form id="scenario-form">
+      <h2>Compare Scenarios</h2>
+      <label>Scenario A <select name="scenarioA"></select></label>
+      <label>Scenario B <select name="scenarioB"></select></label>
+      <div class="dialog-actions">
+        <button type="submit">Show Comparison</button>
+        <button type="button" class="secondary" value="cancel">Cancel</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="comparison-dialog">
+    <article id="comparison-content"></article>
+    <div class="dialog-actions">
+      <button type="button" value="cancel">Close</button>
+    </div>
+  </dialog>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

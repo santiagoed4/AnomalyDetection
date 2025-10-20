@@ -1,29 +1,91 @@
-# Review of machine learning models with applications to asset integrity of offshore subsea equipment
+# Portfolio Vessel Planner (Offline Edition)
 
-Subsea equipment is part of a complex asset integration where safety, environmental and operational parameters require continuous monitoring.  Multiple subsea stations have been developed for oil and gas production with high safety standards. However, any misbehavior or deviation of parameters could represent a natural disaster. Therefore, detecting anomalies contribute extensible in the asset integrity of these complex projects. A possible scenario to improve the parameters supervision is proposed in this research with machine learning anomaly detection algorithms to minimize the incident likelihood. Training machine learning models to learn the normal state and identify the divergent pattern is valuable. Literature review of machine learning and applications in subsea is classified where convolutional neural networks and in general artificial neural networks dominated in the implementations. Wellhead case study included the analysis of flow prediction with better performance for extreme gradient boosting (R2: 0.97 and RMSE: 1188). In the case of anomaly detection, simultaneous algorithms will improve the detection of misbehavior. The methods detected between 9 and 13 anomalies over 182 points. Results indicated that just one method could miss the detection of a critical event. The research outcome offers an overview of machine learning models that could improve the integrity of complex systems. 
+This project packages the scenario planning workspace as a **fully offline** static web application. No external NPM packages are required—every script relies on built-in Node.js tooling so the project can be cloned and executed inside restricted environments.
 
-### Assistance and design tools
+## What you get
 
-Google Colaboratory allows to develop the coding task of machine learning models. Consequently, the following packages will be used: Scikit-Learn for machine learning algorithms, Pandas for data extraction and preparation and, Matplotlib and Seaborn for data visualization as well as Bokeh for interactive visualization, and Keras and Tensorflow for deep learning algorithms. 
+- **Browser timeline workspace** with four vessels rendered across secured, commercial base, and alternative lanes.
+- Inline hover tooltips, probability-weighted metrics, and a right-hand details drawer.
+- CRUD editing for prospects (phases, mobilizations, financials) persisted to `localStorage`.
+- Scenario duplication, include/exclude toggles, and comparison dialog with deltas.
+- Yearly reports showing work vs. mobilization days and financial aggregates.
+- Dark-mode toggle and adjustable zoom/start date controls.
 
-## Built With
+## Prerequisites
 
-* [GoogleColab](https://colab.research.google.com/notebooks/intro.ipynb#recent=true) 
+- Node.js 18+ (only for the helper scripts). No npm registry access is required.
 
-## Authors
+## Install
 
-* **Santiago Echeverri** - 
-* **Pieter van Gelder** Delft University of Technology (The Netherlands)
+Nothing to install. There are no external dependencies, so `npm install` is unnecessary. Running it will simply exit immediately because the root `package.json` lists no packages.
 
-## License
+## Development server
 
-This project is developed in the research group Safety and Security Science Group from Delft University of Technology (The Netherlands)
+```bash
+npm run dev
+```
 
-## Acknowledgments
+The command starts a lightweight static HTTP server on [http://localhost:4173](http://localhost:4173) that serves the assets in `apps/frontend`. During verification the server boots instantly and reports the served directory in the terminal, confirming everything is wired for local browsing without any additional setup. The application reads and writes state to the browser's `localStorage`, so changes persist between refreshes.
 
-Inspiration:
-* Unsupervised Anomaly Detection: https://www.kaggle.com/victorambonati/unsupervised-anomaly-detection
-* Multivariate Time Series Forecasting with LSTMs in Keras: https://machinelearningmastery.com/multivariate-time-series-forecasting-lstms-keras/
-* How To Backtest Machine Learning Models for Time Series Forecasting:  https://machinelearningmastery.com/backtest-machine-learning-models-time-series-forecasting/
-* Data Visualization with Bokeh in Python, Part I: Getting Started: https://towardsdatascience.com/data-visualization-with-bokeh-in-python-part-one-getting-started-a11655a467d4
-* How to Develop Machine Learning Models for Multivariate Multi-Step Air Pollution Time Series Forecasting: https://machinelearningmastery.com/how-to-develop-machine-learning-models-for-multivariate-multi-step-air-pollution-time-series-forecasting/}
+To preview the production bundle after running `npm run build`, use:
+
+```bash
+npm run preview
+```
+
+This serves the contents of `dist/` at the same localhost address so you can validate the exported static files with the same offline server.
+
+### When localhost access is unavailable
+
+If your environment blocks opening `http://localhost`, you can still run the planner directly from the static files:
+
+1. Run `npm run build` (or copy the `apps/frontend/` folder manually).
+2. Open `dist/index.html` (or `apps/frontend/index.html`) in your browser via `File → Open`.
+3. Grant the browser permission to use `localStorage` for the file URL when prompted.
+
+All logic is bundled into plain HTML, CSS, and JS files, so the app behaves identically without any web server.
+
+## Build
+
+```bash
+npm run build
+```
+
+Copies the frontend into `dist/` so you can host it from any static web server. Use `npm run preview` to serve the build artefacts locally.
+
+## Tests
+
+```bash
+npm test
+```
+
+Runs a small battery of Node-based assertions that cover date math, phase splitting, and profit calculations.
+
+## Folder structure
+
+```
+apps/
+  frontend/
+    app.js          # UI orchestration + state updates
+    data.js         # In-browser store with seeded vessels/items
+    metrics.js      # Derived metrics + aggregations
+    timeline.js     # Timeline rendering + drag/drop between lanes
+    index.html      # Application shell
+    styles.css      # Tailored styling for light/dark modes
+scripts/
+  dev-server.js     # Static HTTP server (no dependencies)
+  build.js          # Copies frontend assets into dist/
+  test.js           # Node assertions for critical calculations
+```
+
+## Offline data persistence
+
+State lives entirely in the browser. The initial data set seeds four vessels and eight prospects, including multi-leg mobilizations across Europe → Middle East → Far East. Use the "Reset" option in your browser's storage tools if you want to return to the defaults.
+
+## Known limitations
+
+- Dragging bars only reassigns them to a different vessel or confidence lane. Horizontal resizing or snap-to-week adjustments are not implemented in this offline build.
+- The CSV export endpoint mentioned in the original brief is not included. Reports can be copied directly from the table.
+- Undo/redo and keyboard nudging are not part of this simplified runtime.
+
+Despite these constraints, the planner delivers the essential scheduling, financial rollups, and scenario comparison features completely offline.
